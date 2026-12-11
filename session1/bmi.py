@@ -21,7 +21,11 @@ if st.button("Calculate my BMI"):
     else:
         category, tip = "Obese", "Talk to a doctor about a healthy plan."
         st.error(f"{name}, your BMI is {bmi:.1f}: {category}")
-    gm1, m2 = st.columns(2)
+    m1, m2 = st.columns(2)     
     m1.metric("BMI", f"{bmi:.1f}")
     m2.metric("Category", category)
     st.info(f"💡 Tip: {tip}")
+with st.sidebar:
+    st.header("BMI ranges")
+    st.table({"Category": ["Underweight", "Normal", "Overweight", "Obese"],
+              "BMI": ["< 18.5", "18.5 – 24.9", "25 – 29.9", "30+"]})
